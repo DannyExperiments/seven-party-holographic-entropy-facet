@@ -1,0 +1,33 @@
+name: PDF build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild-paper:
+    name: Rebuild the manuscript from TeX
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prepare the runner's TeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-fonts-recommended
+      - name: Compile and validate a clean manuscript build
+        shell: bash
+        run: |
+          build_dir="$(mktemp -d "${RUNNER_TEMP}/paper.XXXXXX")"
+          cp paper/manuscript.tex paper/references.bib "$build_dir/"
+          cd "$build_dir"
+
+          latexmk -norc -pdf -interaction=nonstopmode -halt-on-error manuscript.tex
+          test -s manuscript.pdf
+          test "$(head -c 5 manuscript.pdf)" = '%PDF-'
+          if grep -E '^LaTeX Warning: ((Citation|Reference).*undefined|There were undefined references)' manuscript.log; then
+            exit 1
+          fi

@@ -1,5 +1,7 @@
 # A seven-party holographic entropy facet
 
+[![Exact certificate replay](https://github.com/DannyExperiments/seven-party-holographic-entropy-facet/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/seven-party-holographic-entropy-facet/actions/workflows/verify.yml) [![PDF build](https://github.com/DannyExperiments/seven-party-holographic-entropy-facet/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/seven-party-holographic-entropy-facet/actions/workflows/pdf.yml)
+
 Hippeläinen’s inequality \(V_7'\) defines a facet of the seven-party holographic entropy cone. This answers the question about \(V_7'\) in Remark 5.8 of *Holographic Entropy Inequalities Without Unscaled Contraction Proofs*. [Original question](https://hexagonmath.org/pdf/2611.00252v1#page=17)
 
 [Paper (PDF)](paper/manuscript.pdf) · [Proof and worked example](proof/PROBLEM_AND_PROOF.md) · [Manuscript source](paper/manuscript.tex) · [Exact verification](REPRODUCIBILITY.md) · [Status](STATUS.md)

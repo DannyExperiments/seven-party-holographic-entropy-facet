@@ -2,11 +2,15 @@
 
 **Title** · A seven-party holographic entropy facet
 
-**Resource type** · Publication with accompanying computational evidence
+**Resource type** · Preprint with accompanying computational evidence
 
-**Creator** · Pending authorship approval
+**Citation creator** · DannyExperiments (organization)
 
-**License, archive version, and DOI** · Pending release approval
+**Archive version** · 1.0.0 draft
+
+**Reserved version DOI** · `10.5281/zenodo.24765863`
+
+**Release license** · Pending approval
 
 ## Description
 
@@ -14,7 +18,7 @@ This work proves that Hippeläinen’s inequality \(V_7'\) defines a facet of th
 
 The contribution is one positive integer-capacity graph with 4,743 vertices and 15,270 edges. Its entropy vector satisfies \(V_7'=0\) while the functional \(W=(BF)(CG)V_7'-V_7'\) is strictly positive. Since \(W\) vanishes on each published graph vector, the new vector raises the tight span to rank 126. The full entropy space has dimension 127. The proof reuses the published realizable-domain contraction and checks exact min-cuts and integer minors using a standard-library verifier. Independent exact max-flow and matching cut certificates reproduced all 127 entries of the witness entropy vector.
 
-The result concerns \(V_7'\). The separate questions about \(V_7\), full-cube contraction, and Klein-bottle tessellations fall outside its scope. The work has no claimed Lean formalization or expert peer review. A search of the public literature and recoverable benchmark coefficients through 3 December 2026 found no earlier proof of the primed result. The accompanying prior-art audit records the comparison and its coverage.
+The result concerns \(V_7'\). The separate questions about \(V_7\), full-cube contraction, and Klein-bottle tessellations fall outside its scope. Expert peer review is pending. A search of the public literature and benchmark coefficients through 3 December 2026 found no earlier proof of the primed result. The gated benchmark catalogue of 85,005 classes remains unchecked. The formalization note records the scope of the Lean certificate checks.
 
 ChatGPT 6.2 Astra (OpenAI, via Codex) developed the computational approach and exact witness. Claude 5.5 Opus (Anthropic) independently checked the published tight vectors, all 127 exact witness min-cuts, the augmented rank, and every pairwise inequality for the published contraction on its realizable domain. The independent witness values agree entry for entry with the archived certificate.
 
