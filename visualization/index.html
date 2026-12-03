@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The last tight direction · V₇′ facet proof</title>
+<style>
+:root{--bg:#10171e;--panel:#151f29;--panel2:#1a2732;--line:#344655;--text:#eef5f7;--sub:#b3c4cd;--mute:#9bb1bd;--mint:#77e6cb;--gold:#ffc277;--purple:#d9bcff;--blue:#83adff;--radius:16px;font:16px/1.55 system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0}
+button{font:inherit}
+a{color:var(--mint);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+.shell{max-width:1350px;margin:auto;padding:clamp(18px,4vw,55px)}
+.hero{display:grid;gap:8px;margin-bottom:25px}
+.kicker{font:700 .78rem/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.09em;color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,5.25vw,4.5rem);line-height:1.03;letter-spacing:-.065em;font-weight:680}
+h1 span{color:var(--gold)}
+.hero p{max-width:670px;color:var(--sub);font-size:clamp(.98rem,2vw,1.1rem)}
+.stage-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.stage-controls button{min-height:48px;padding:10px 12px;text-align:left;display:flex;align-items:center;gap:9px;background:var(--panel);color:var(--sub);border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:630;line-height:1.15}
+.stage-controls button[aria-pressed="true"]{background:#243447;border-color:var(--blue);color:var(--text)}
+.stage-controls button:hover,.minor:hover,.party:hover{background:#2b4050}
+.stage-index{font:700 .78rem ui-monospace,SFMono-Regular,monospace;color:var(--blue)}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);gap:12px;align-items:start}
+.view,.lesson{min-width:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+.view{margin:0;position:relative}
+.canvas-box{position:relative;isolation:isolate;background:radial-gradient(ellipse at 49% 45%,#1e3142 0%,#15202b 55%,#111921 100%)}
+canvas{width:100%;height:clamp(310px,42vw,550px);display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+.canvas-caption{position:absolute;top:15px;left:16px;margin:0;color:var(--sub);font:650 .72rem/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.05em;pointer-events:none}
+.figure-footer{padding:12px 15px;display:flex;justify-content:space-between;gap:10px 14px;align-items:center;flex-wrap:wrap;background:var(--panel)}
+.figure-footer figcaption{font-size:.82rem;color:var(--sub)}
+.figure-tools{display:flex;gap:7px;flex-wrap:wrap}
+.minor,.party{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:5px 10px;min-height:38px;font-size:.87rem}
+.minor[aria-pressed="true"]{border-color:var(--mint);color:var(--mint)}
+.minor:disabled{color:var(--mute);cursor:default}
+.lesson{padding:clamp(17px,2.6vw,27px)}
+.lesson h2{font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.12;letter-spacing:-.04em}
+.tag{margin-bottom:10px;font:700 .75rem/1.5 ui-monospace,SFMono-Regular,monospace;color:var(--blue);letter-spacing:.065em}
+.lesson p{margin-top:12px;color:var(--sub);font-size:.96rem}
+.readout{padding:14px 0 0;margin:15px 0 0;border-top:1px solid var(--line);display:grid;gap:7px}
+.readout div{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.readout dt{font-size:.83rem;color:var(--sub)}
+.readout dd{margin:0;text-align:right;font:700 clamp(.79rem,1.34vw,1rem)/1.45 ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere}
+.key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:13px 0 0;padding:0;list-style:none}
+.key li{display:flex;align-items:baseline;gap:7px;color:var(--sub);font-size:.84rem}
+.dot{min-width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;position:relative;top:-1px}
+.mint{color:var(--mint)}.gold{color:var(--gold)}.purple{color:var(--purple)}.blue{color:var(--blue)}
+.star{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+.star h3{font-size:1.02rem}.star p{margin-top:5px;font-size:.86rem}
+.parties{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:9px 0}
+.party{min-width:0;padding:4px;min-height:40px;font:750 .86rem ui-monospace,SFMono-Regular,monospace}
+.party[aria-pressed="true"]{color:#18232a;background:var(--purple);border-color:var(--purple)}
+.party:disabled{background:#232732;cursor:default;color:var(--mute);border-style:dashed}
+#cut-readout{overflow-wrap:anywhere;color:var(--purple);font:650 .79rem/1.5 ui-monospace,SFMono-Regular,monospace}
+.notes{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem;color:var(--sub)}
+.notes details{margin-top:8px}
+.notes summary{color:var(--text);cursor:pointer;width:fit-content;font-weight:620}
+.notes p{max-width:860px;margin-top:6px}
+.noscript{padding:12px 0;color:var(--gold)}
+@media(max-width:830px){.layout{grid-template-columns:minmax(0,1fr)}canvas{height:clamp(325px,61vw,470px)}.lesson{padding:18px}.canvas-caption{top:12px;left:12px}.hero{margin-bottom:19px}}
+@media(max-width:475px){.stage-controls button{gap:5px;padding:9px;font-size:.82rem}.stage-index{font-size:.67rem}.figure-footer{padding:10px}.figure-footer figcaption{max-width:100%}.parties{gap:3px}}
+@media(max-width:395px){.parties{grid-template-columns:repeat(4,1fr)}.party{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="kicker">HOLOGRAPHIC ENTROPY CONE · SEVEN PARTIES</div>
+    <h1>The last tight <span>direction</span></h1>
+    <p>Why one exact graph turns Hippeläinen’s 125 known tight directions into a facet for (V₇′).</p>
+  </header>
+
+  <nav class="stage-controls" aria-label="Proof stages">
+    <button type="button" data-stage="0" aria-pressed="true"><span class="stage-index">1</span> Common span</button>
+    <button type="button" data-stage="1" aria-pressed="false"><span class="stage-index">2</span> New tight graph</button>
+    <button type="button" data-stage="2" aria-pressed="false"><span class="stage-index">3</span> Full dimension</button>
+  </nav>
+
+  <div class="layout">
+    <figure class="view" aria-label="Rotatable schematic of the facet proof">
+      <div class="canvas-box">
+        <canvas id="scene" tabindex="0" aria-label="Three-dimensional quotient schematic" aria-describedby="rotation-help diagram-summary">Your browser needs Canvas to show the rotatable schematic. The proof stages and exact values appear alongside it.</canvas>
+        <p class="canvas-caption">3D QUOTIENT SCHEMATIC</p>
+      </div>
+      <div class="figure-footer">
+        <figcaption id="rotation-help">Drag the diagram or focus it and use the arrow keys. Home resets the view.</figcaption>
+        <div class="figure-tools" aria-label="Diagram rotation controls">
+          <button id="reset" class="minor" type="button">Reset view</button>
+          <button id="spin" class="minor" type="button" aria-pressed="false">Auto-rotate</button>
+        </div>
+      </div>
+    </figure>
+
+    <section class="lesson" aria-labelledby="stage-title">
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <div id="stage-tag" class="tag">STAGE 1 OF 3</div>
+        <h2 id="stage-title">125 common directions</h2>
+      </div>
+      <p id="stage-copy">The 125 reference graph vectors are independent. Each satisfies both L = 0 and W = 0. Their span appears as the teal line.</p>
+      <dl class="readout" id="numbers"></dl>
+      <ul class="key" aria-label="Diagram key">
+        <li><span class="dot mint"></span>Common span</li><li><span class="dot blue"></span>L = 0 plane</li>
+        <li id="key-graph" hidden><span class="dot gold"></span>Tight witness</li><li id="key-star" hidden><span class="dot purple"></span>Off-face star</li>
+      </ul>
+      <section class="star" id="star" aria-labelledby="star-title" hidden>
+        <h3 id="star-title">Try a cut of the unit star</h3>
+        <p>Select boundary terminals for the cut. The purifier O stays on the other side.</p>
+        <div class="parties" id="parties" role="group" aria-label="Boundary terminals in the cut"></div>
+        <p id="cut-readout" aria-live="polite"></p>
+      </section>
+    </section>
+  </div>
+
+  <section class="notes" aria-label="Schematic and proof details">
+    <p id="diagram-summary">The graphic suppresses 124 common directions. Its angles and lengths are illustrative. The blue plane depicts the hyperplane L = 0, and the gold marker depicts one entropy vector, not its source graph.</p>
+    <details><summary>What are L and W?</summary><p>L is the left-hand side minus the right-hand side of Hippeläinen’s (V₇′) in equation (C.4). W is the difference ((BF)(CG)L - L). The relabeling exchanges B with F and C with G. W serves as a linear test for membership in the old span.</p></details>
+    <details><summary>Where do the exact numbers come from?</summary><p>The 126 tight vectors are the 125 reference graph vectors and the exact entropy vector of the new weighted graph. Integer min-cuts give L = 0 and W = 2,808,750,051,872 for the witness. The 126 × 126 minor on entropy masks 1 through 126 is 67 modulo 101. An all-unit star gives L = 16, so it lies outside the tight hyperplane. A contraction map certifies validity of L on the full graph cone.</p></details>
+  </section>
+  <noscript><p class="noscript">Enable JavaScript for rotation and the unit-star calculator. The exact certificate is summarized above.</p></noscript>
+</main>
+<script>
+'use strict';
+const scenes = [
+  {
+    title: '125 common directions',
+    copy: 'The 125 reference graph vectors are independent. Each satisfies both L = 0 and W = 0. Their span appears as the teal line where the two planes meet.',
+    rows: [['Rank of reference vectors','125'],['For each reference vector','L = W = 0']]
+  },
+  {
+    title: 'One more tight direction',
+    copy: 'The new graph still has L = 0, so it lies in the blue plane. It has W ≠ 0, so it cannot be a linear combination of the 125 reference vectors.',
+    rows: [['L at the new graph','0'],['W at the new graph','2,808,750,051,872'],['Rank of tight vectors','126']]
+  },
+  {
+    title: 'A facet has codimension one',
+    copy: 'The unit star has L = 16, so it adds a direction outside L = 0. The 126 tight vectors and the star span all 127 dimensions. Validity of L ≥ 0 makes the tight face a facet.',
+    rows: [['Rank of tight vectors','126'],['Rank after adding the star','127'],['L at the unit star','16']]
+  }
+];
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+const stageButtons = [...document.querySelectorAll('[data-stage]')];
+const spin = document.getElementById('spin');
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const cutTerminals = new Set(['A','B','C']);
+const partyButtons = new Map();
+const camera = {yaw:-0.53, pitch:0.55, width:0, height:0, scale:1, origin:[0,0]};
+const palette = {mint:'#77e6cb', gold:'#ffc277', purple:'#d9bcff', blue:'#99b9ff', light:'#ecf7fa'};
+let stage = 0, rotating = false, lastTime = 0, spinRequest = null, drag = null;
+
+function updateCut() {
+  const k = cutTerminals.size;
+  const target = [...cutTerminals].sort().join('') || '∅';
+  const cut = Math.min(k,8-k);
+  document.getElementById('cut-readout').textContent = `S(${target}) = min(${k}, ${8-k}) = ${cut}`;
+  for (const [party, button] of partyButtons) {
+    if (party !== 'O') button.setAttribute('aria-pressed', String(cutTerminals.has(party)));
+  }
+}
+
+for (const party of 'ABCDEFGO') {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'party';
+  button.textContent = party;
+  if (party === 'O') {
+    button.setAttribute('aria-label','O, purifier on the complement side');
+    button.disabled = true;
+  } else {
+    button.setAttribute('aria-label',`Terminal ${party}`);
+    button.addEventListener('click', () => {
+      if (cutTerminals.has(party)) cutTerminals.delete(party); else cutTerminals.add(party);
+      updateCut();
+    });
+  }
+  partyButtons.set(party, button);
+  document.getElementById('parties').append(button);
+}
+updateCut();
+
+function setStage(next) {
+  stage = next;
+  stageButtons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === stage)));
+  const model = scenes[stage];
+  document.getElementById('stage-tag').textContent = `STAGE ${stage+1} OF 3`;
+  document.getElementById('stage-title').textContent = model.title;
+  document.getElementById('stage-copy').textContent = model.copy;
+  const numbers = document.getElementById('numbers');
+  numbers.replaceChildren();
+  for (const [name, value] of model.rows) {
+    const row = document.createElement('div');
+    const label = document.createElement('dt');
+    const amount = document.createElement('dd');
+    label.textContent = name;
+    amount.textContent = value;
+    row.append(label,amount);
+    numbers.append(row);
+  }
+  document.getElementById('key-graph').hidden = stage < 1;
+  document.getElementById('key-star').hidden = stage < 2;
+  document.getElementById('star').hidden = stage < 2;
+  draw();
+}
+stageButtons.forEach((button,i) => button.addEventListener('click',() => setStage(i)));
+
+function resize() {
+  const bounds = canvas.getBoundingClientRect();
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  camera.width = bounds.width;
+  camera.height = bounds.height;
+  camera.scale = Math.min(bounds.width*0.175,bounds.height*0.225);
+  camera.origin = [bounds.width*0.49,bounds.height*0.55];
+  canvas.width = Math.round(bounds.width*ratio);
+  canvas.height = Math.round(bounds.height*ratio);
+  if (ctx) ctx.setTransform(ratio,0,0,ratio,0,0);
+  draw();
+}
+
+function project([x,y,z]) {
+  const cy = Math.cos(camera.yaw), sy = Math.sin(camera.yaw);
+  const cp = Math.cos(camera.pitch), sp = Math.sin(camera.pitch);
+  const across = cy*x - sy*y;
+  const depth = sy*x + cy*y;
+  const up = cp*z - sp*depth;
+  return [camera.origin[0] + camera.scale*across, camera.origin[1] - camera.scale*up, cp*depth+sp*z];
+}
+function path(points) {
+  ctx.beginPath();
+  points.map(project).forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+}
+function line(a,b,color,width=1,dash=[]) {
+  path([a,b]);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.setLineDash(dash);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+function plane(kind, color, edge, grid) {
+  const point = (x,b) => kind === 'horizontal' ? [x,b,0] : [x,0,b];
+  const corners = [point(-2,-1.48),point(2,-1.48),point(2,1.48),point(-2,1.48)];
+  path(corners);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  for (const x of [-1.5,-1,-.5,0,.5,1,1.5]) line(point(x,-1.48),point(x,1.48),grid);
+  for (const y of [-1,-.5,.5,1]) line(point(-2,y),point(2,y),grid);
+}
+function arrow(a,b,color,width=2.5) {
+  const [ax,ay] = project(a), [bx,by] = project(b);
+  line(a,b,color,width);
+  const length = Math.hypot(bx-ax,by-ay);
+  if (length < 4) return;
+  const dx = (bx-ax)/length, dy = (by-ay)/length;
+  ctx.beginPath();
+  ctx.moveTo(bx,by);
+  ctx.lineTo(bx-10*dx+4.5*dy,by-10*dy-4.5*dx);
+  ctx.lineTo(bx-10*dx-4.5*dy,by-10*dy+4.5*dx);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function dotAt(point, color, radius) {
+  const [x,y] = project(point);
+  ctx.beginPath();
+  ctx.arc(x,y,radius,0,Math.PI*2);
+  ctx.fillStyle = '#101923';
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = color;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x,y,radius*.44,0,Math.PI*2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function label(point, copy, color, dx, dy) {
+  const [u,v] = project(point);
+  const fontSize = camera.width < 410 ? 11 : 13;
+  ctx.font = `700 ${fontSize}px ui-monospace, SFMono-Regular, monospace`;
+  ctx.textAlign = 'left';
+  const textWidth = ctx.measureText(copy).width;
+  const x = Math.min(Math.max(u+dx,9),camera.width-textWidth-11);
+  const y = Math.min(Math.max(v+dy,44),camera.height-15);
+  ctx.fillStyle = 'rgba(15,23,31,.93)';
+  ctx.fillRect(x-6,y-fontSize-3,textWidth+12,fontSize+10);
+  ctx.fillStyle = color;
+  ctx.fillText(copy,x,y);
+}
+function draw() {
+  if (!ctx || camera.width <= 0 || camera.height <= 0) return;
+  ctx.clearRect(0,0,camera.width,camera.height);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  plane('vertical', 'rgba(102,211,181,.065)', 'rgba(121,228,196,.38)', 'rgba(121,228,196,.18)');
+  plane('horizontal', 'rgba(102,151,255,.135)', 'rgba(142,175,250,.66)', 'rgba(142,175,250,.24)');
+  line([-2.12,0,0],[2.12,0,0],palette.mint,3.6);
+  dotAt([0,0,0],palette.light,4.3);
+  if (stage > 0) {
+    arrow([0,0,0],[0,1.15,0],palette.gold,3);
+    dotAt([0,1.15,0],palette.gold,6.5);
+  }
+  if (stage > 1) {
+    line([0,0,-.12],[0,0,.89],'rgba(217,188,255,.55)',1.5,[3,4]);
+    arrow([0,0,.89],[0,0,1.15],palette.purple,2);
+    dotAt([0,0,1.15],palette.purple,6.5);
+  }
+  label([2.10,0,0],'Common span',palette.mint,-31,20);
+  label([-1.83,1.32,0],'L = 0',palette.blue,-16,18);
+  label([-1.62,0,1.20],'W = 0',palette.mint,-21,-8);
+  if (stage > 0) label([0,1.15,0],'Tight witness',palette.gold,10,-8);
+  if (stage > 1) label([0,0,1.15],'Unit star',palette.purple,12,-9);
+}
+function setRotation(yaw, pitch) {
+  camera.yaw = yaw % (Math.PI*2);
+  camera.pitch = Math.max(-1.28,Math.min(1.28,pitch));
+  draw();
+}
+function animate(t) {
+  if (!rotating) return;
+  if (lastTime) setRotation(camera.yaw+Math.min(50,t-lastTime)*0.00045,camera.pitch);
+  lastTime = t;
+  spinRequest = requestAnimationFrame(animate);
+}
+function setSpin(next) {
+  if (spinRequest !== null) cancelAnimationFrame(spinRequest);
+  spinRequest = null;
+  rotating = next && !motion.matches;
+  lastTime = 0;
+  spin.setAttribute('aria-pressed',String(rotating));
+  spin.textContent = rotating ? 'Pause rotation' : 'Auto-rotate';
+  spin.disabled = motion.matches;
+  spin.title = motion.matches ? 'Automatic rotation is disabled by your reduced-motion preference' : '';
+  if (rotating) spinRequest = requestAnimationFrame(animate);
+}
+function resetView() {
+  setSpin(false);
+  setRotation(-.53,.55);
+}
+canvas.addEventListener('pointerdown',e => {
+  if (e.button !== 0) return;
+  setSpin(false);
+  canvas.focus({preventScroll:true});
+  canvas.setPointerCapture(e.pointerId);
+  drag = {id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+canvas.addEventListener('pointermove',e => {
+  if (!drag || drag.id !== e.pointerId) return;
+  setRotation(camera.yaw+(e.clientX-drag.x)*.008,camera.pitch+(e.clientY-drag.y)*.008);
+  drag.x = e.clientX;
+  drag.y = e.clientY;
+});
+function stopDrag(e) { if (drag && drag.id === e.pointerId) drag = null; }
+canvas.addEventListener('pointerup',stopDrag);
+canvas.addEventListener('pointercancel',stopDrag);
+canvas.addEventListener('lostpointercapture',stopDrag);
+canvas.addEventListener('keydown',e => {
+  const step = .12;
+  const direction = {ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};
+  if (e.key === 'Home') {
+    e.preventDefault();
+    resetView();
+  } else if (Object.hasOwn(direction,e.key)) {
+    e.preventDefault();
+    setSpin(false);
+    const [x,y] = direction[e.key];
+    setRotation(camera.yaw+x,camera.pitch+y);
+  }
+});
+document.getElementById('reset').addEventListener('click',resetView);
+spin.addEventListener('click',() => setSpin(!rotating));
+motion.addEventListener('change',() => setSpin(false));
+if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+else window.addEventListener('resize', resize);
+setSpin(false);
+resize();
+setStage(0);
+</script>
+</body>
+</html>

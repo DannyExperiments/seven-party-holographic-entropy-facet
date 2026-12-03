@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Private verification draft. This metadata identifies the project."
+title: "A seven-party holographic entropy facet"
+type: software
+version: "0.1.0-draft"
+authors:
+  - name: "DannyExperiments"
+keywords:
+  - holographic entropy cone
+  - seven-party quantum information
+  - entropy inequality
+  - facets
+  - proof by contraction
+  - minimum cuts
+  - exact verification

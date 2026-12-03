@@ -1,0 +1,7 @@
+# Mathematical and computational audits
+
+The mathematical audit checked the exact question, the weighted Hamming argument for the realizable domain, contraction validity, and the facet dimension criterion. The scope audit independently transcribed the coefficients and compared the reference artifacts with the pinned source bytes. It also regenerated the contraction domain using antichains and confirmed the rank increase with prime 1009.
+
+An independent integer max-flow implementation recomputed all 127 witness cuts and checked a matching cut capacity for each flow. It recovered exactly the frozen entropy vector. A separate implementation verified the same values after contracting the pinned terminals to source and sink. The certified input is the graph recorded in [provenance](../PROVENANCE.md).
+
+Claude 5.5 Opus independently replayed all 127 witness min-cuts using integer preflow-push and shortest augmenting path. It directly recounted each returned minimum-cut capacity. All 127 entries match the frozen certificate. It recomputed the appended rank modulo 1000000007, 998244353, and 2305843009213693951, obtaining 126 each time. It also checked all 50,315,496 unordered distinct pairs of the 10,032-word realizable domain for the published contraction. The maximum excess of right-hand-side change over the left-hand-side budget was zero. [Claude replay record](claude-v7-prime-replay.json) · [Current status](../STATUS.md)

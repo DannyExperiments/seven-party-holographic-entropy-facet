@@ -1,0 +1,12 @@
+name: Exact certificate replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  exact-facet-certificate:
+    name: Replay exact seven-party facet certificate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: sha256sum --check SHA256SUMS.txt
+      - run: python3 verification/verify.py

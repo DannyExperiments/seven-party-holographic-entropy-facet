@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={A seven-party holographic entropy facet},
+  pdfkeywords={holographic entropy cone, V7 prime, graph models, facets}}
+% Scale the same Computer Modern Roman face for tiny math scripts in XeTeX.
+\ifdefined\XeTeXversion
+\DeclareFontShape{OT1}{cmr}{m}{n}
+  {<5><6><7>cmr8 <8><9><10><12>gen*cmr <10.95>cmr10
+   <14.4>cmr12 <17.28><20.74><24.88>cmr17}{}
+\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HEC}{\mathrm{HEC}}
+\newcommand{\cut}{\operatorname{cap}}
+
+\title{A seven-party holographic entropy facet}
+
+\begin{document}
+
+\begin{abstract}
+We answer the question about \(V_7'\) in Remark~5.8 of Hippel\"ainen's
+\emph{Holographic Entropy Inequalities Without Unscaled Contraction Proofs}.
+The inequality defines a facet of the seven-party static holographic entropy
+cone. The published certificate gives \(125\) independent tight vectors.
+An explicit weighted graph gives one additional tight vector, separated from
+their span by the difference between \(V_7'\) and a relabeling of it.
+The accompanying integer replay checks the contraction, graph minimum
+cuts, and rank.
+\end{abstract}
+
+\maketitle
+
+\section{The inequality}
+
+Hippel\"ainen asks in Remark~5.8 whether \(V_7'\) and \(V_7\) define
+facets of \(\HEC_7\) \cite{hippelaeinen2026}. We resolve the question
+for \(V_7'\).
+
+Take seven named terminals \(A,\ldots,G\), one purifying terminal \(O\),
+and any number of bulk vertices in a finite undirected graph with
+nonnegative edge weights. For a set of vertices \(X\), write \(\cut(X)\)
+for the sum of the weights of the edges with exactly one endpoint in
+\(X\). For a nonempty subset \(I\) of the named terminals, the graph
+entropy \(s(I)\) is the minimum of \(\cut(X)\) over sets whose intersection
+with the eight terminals is exactly \(I\). The graph representation of
+Bao et al. identifies \(\HEC_7\) with the resulting graph entropy cone
+\cite{bao2015}.
+
+Write \(Q=V_7'\), in the sign convention \(Q\cdot s=L(s)-R(s)\).
+In the following formulas a string of letters denotes the entropy of the
+corresponding subset. The coefficients are those of \cite[(C.4)]{hippelaeinen2026}.
+\begin{align*}
+L={}&2ABC+2ADE+2AFG+BDF+BDG+BEF+BEG\\
+   &+CDF+CDG+CEF+3CEG+2ABDF+2ABEG+2ACDG\\
+   &+2ACEF+2DEFG+BCDEF+BCDEG+2BCDFG+2BCEFG,\\[2pt]
+R={}&2B+4C+2E+F+3G+2AB+2AD+2AF\\
+   &+BD+BE+CD+CE+2DF+2DG+2EF+2EG\\
+   &+ABDG+ABEF+ACDF+3ACEG+2BCFG+4BCDEFG+2ABCDEFG.
+\end{align*}
+
+\begin{theorem}\label{thm:facet}
+The inequality \(Q\cdot s\geq 0\) defines a facet of \(\HEC_7\).
+\end{theorem}
+
+Since \(\HEC_7\) has dimension \(127\), a certificate for the theorem
+consists of validity together with \(126\) linearly independent entropy
+vectors having equality.
+
+\section{Validity from the contraction}
+
+Bao et al. introduced proof by contraction \cite{bao2015}. The
+realizable-domain version used here is due to Avis and Hern\'andez-Cuenca
+(\href{https://arxiv.org/html/2102.07535}{Theorem~4}).
+
+Write the left-hand supports and weights as \((I_i,\alpha_i)\) and the
+right-hand supports and weights as \((J_j,\beta_j)\). Let \(\mathcal A\)
+be the set of Boolean words on the left-hand supports satisfying two
+conditions. The included supports are upward closed under inclusion among
+the \(I_i\), and any two included supports intersect. We use the published
+integer-valued contraction map \(f\) on \(\mathcal A\)
+\cite[Lemma~2.13 and Remark~5.8]{hippelaeinen2026}. The companion repository
+supplies the exact entries \cite{hippdata}. The replay enumerates all
+\(10{,}032\) domain words, checks each range \(0\leq f_j\leq\beta_j\),
+and checks the eight terminal conditions. For a terminal \(a\), its input
+word has bit \(i\) equal to \(1\) precisely when \(a\in I_i\).
+The corresponding output count is \(\beta_j\) when \(a\in J_j\) and zero
+otherwise.
+
+The replay checks all \(54{,}208\) unordered pairs of domain words that
+differ in one bit. For a change in bit \(i\), the sum of absolute changes
+of the output counts is at most \(\alpha_i\). This implies the full
+weighted contraction bound. Indeed, to go from a domain word \(x\) to a
+domain word \(y\), delete inclusion-minimal supports in the current
+difference from \(y\) until reaching \(x\cap y\). If a smaller included
+support prevented deletion, it would either belong to the current
+difference, contradicting minimality, or belong to \(y\), forcing the
+deleted support into \(y\) by upward closure. The intermediate words are
+upward closed, and deletion preserves the intersection condition.
+Reverse the corresponding path from \(y\) to \(x\cap y\) to complete the
+path. Each differing bit is traversed once, so the edge bounds and the
+triangle inequality give
+\[
+  \sum_j |f_j(x)-f_j(y)|
+  \leq \sum_i \alpha_i |x_i-y_i|.
+\]
+
+For each \(I_i\), choose the inclusion-minimal source side \(X_i\) among
+the minimum cuts that realize \(s(I_i)\). This choice is unique since
+cut submodularity makes the intersection of two minimizing sides with
+the same boundary condition minimizing. When \(I_i\subseteq I_k\), the
+intersection and union of \(X_i,X_k\) have the smaller and larger
+boundary conditions, respectively. Submodularity then makes both
+minimizing, and minimality of \(X_i\) gives \(X_i\subseteq X_k\).
+When \(I_i\cap I_k=\varnothing\), the two set differences have the
+original boundary conditions. Cut posimodularity makes both minimizing
+and minimality gives \(X_i\cap X_k=\varnothing\).
+For undirected cuts, both cut inequalities follow by comparing the
+contribution of each edge. Thus the word \(x(v)\) of memberships of a
+graph vertex \(v\) in the sides \(X_i\) belongs to \(\mathcal A\).
+
+For each \(j\) and each \(1\leq h\leq\beta_j\), the set
+\(\{v:f_j(x(v))\geq h\}\) separates precisely \(J_j\) from the other
+terminals. The sum of the capacities of these threshold cuts, over all
+\(j,h\), is at least \(\sum_j\beta_j s(J_j)\). On each graph edge the
+number of crossed output thresholds equals the sum of the absolute
+differences of the two endpoint output counts. Contraction bounds this
+number by the sum of the coefficients \(\alpha_i\) of the crossed
+input cuts, before multiplying both quantities by that graph edge's
+weight. Summing over graph edges gives
+\(\sum_j\beta_j s(J_j)\leq\sum_i\alpha_i s(I_i)\). This proves validity.
+
+\section{Dimension and tight vectors}
+
+\paragraph{Full dimension.}
+For each nonempty even set \(U\) of terminals take a unit-weight star
+whose center is a bulk vertex and whose leaves are the terminals in
+\(U\). Terminals outside \(U\) are isolated. For any terminal set \(X\)
+the star entropy is
+\(g_U(X)=\min(|U\cap X|,|U\setminus X|)\), since the center may be placed
+on either side. For example, the star on \(\{A,B,C,O\}\) has
+\(s(A)=1\), \(s(AB)=2\), and \(s(ABC)=1\).
+
+The \(127\) resulting entropy vectors are the perfect-tensor
+\(K\)-basis of He, Headrick, and Hubeny
+(\href{https://arxiv.org/html/1905.06985}{Theorem~1}).
+For completeness, view their entropies temporarily as real functions on all subsets \(X\)
+of the eight terminals. The Fourier coefficient of \(g_U\) at the
+character \((-1)^{|X\cap T|}\) vanishes unless \(T\subseteq U\).
+For \(|U|=2k\), its coefficient at \(T=U\), multiplied by \(2^{2k}\), is
+\[
+  \sum_{j=0}^{2k}(-1)^j\binom{2k}{j}\min(j,2k-j)
+    =2(-1)^k\binom{2k-2}{k-1}\ne 0.
+\]
+For the identity, the second forward difference of
+\(j\mapsto\min(j,2k-j)\) is \(-2\) at \(j=k-1\) and zero elsewhere.
+The binomial sum is its forward difference of order \(2k\) at zero.
+Taking a maximal-size set \(U\) with a nonzero coefficient in any
+putative relation of stars, the character at \(T=U\) rules out that
+relation. All the functions vanish at \(X=\varnothing\) and are invariant
+under complementary cuts. Independence therefore survives restriction
+to the \(127\) nonempty subsets avoiding \(O\). The replay independently
+checks the rank of these vectors modulo \(101\).
+
+\paragraph{The remaining tight vector.}
+Let \(\pi=(BF)(CG)\) act on entropy supports by permuting the terminals
+and fixing \(O\). Put \(W=\pi Q-Q\). The \(125\) reference graphs from
+\cite[Remark~5.8]{hippelaeinen2026} are given in \cite{hippdata}.
+Recomputing all their graph entropies yields vectors on which both
+\(Q\) and \(W\) vanish. Gaussian elimination modulo \(101\) gives their
+rank as \(125\).
+
+The accompanying certificate \textnormal{witness-graph.json} gives a graph
+\(G_*\) with \(4{,}743\) vertices, including the eight terminals, and
+\(15{,}270\) positive integer-weight edges. Its SHA-256 fingerprint is
+\begin{center}
+\textnormal{756a8f2eb6831bf7c111b6b4b0b01b3b44ae0ca18a2efc7c7784e9c60a5f5556}.
+\end{center}
+Exact minimum cuts give the following totals.
+\begin{center}
+\begin{tabular}{lrr}
+Terminal labels & Left-hand total & Right-hand total \\
+\hline
+Original & 277,849,859,734,024 & 277,849,859,734,024 \\
+\(\pi\) & 278,405,981,540,210 & 275,597,231,488,338
+\end{tabular}
+\end{center}
+Thus \(Q\cdot s_{G_*}=0\) and \(W\cdot s_{G_*}=2{,}808{,}750{,}051{,}872>0\).
+Because \(W\) vanishes on the reference span, the new vector raises
+the rank of the tight vectors to \(126\). Direct modular elimination
+of the augmented matrix also returns rank \(126\) modulo each of
+\(101,103,107\). A nonzero minor modulo a prime is a nonzero integer
+minor, hence a valid real rank certificate.
+
+The valid inequality \(Q\) is a nonzero linear functional. Its equality
+face is contained in a hyperplane of dimension \(126\) and contains
+\(126\) linearly independent graph entropy vectors. Therefore the face
+has dimension exactly \(126\), proving Theorem~\ref{thm:facet}.
+
+\section{Replay and verification status}
+
+The certificate and replay program accompany this manuscript. They use
+the reference coefficients, contraction map, and graph models at the
+fixed commit in \cite{hippdata}. For each graph the program recomputes
+the entropies using exhaustive cuts for small vertex sets and integer
+max-flow for larger ones. In the max-flow calculation, two oppositely
+oriented arcs of the edge weight represent each undirected edge.
+Terminal pins have capacity one greater than the sum of all graph edge
+weights, so a minimizing cut respects every pin. The program compares
+all \(127\) nonempty entropy coordinates of the witness against the
+supplied vector and checks the exact dot products and ranks. The graph
+search that found the witness is outside the replay.
+
+ChatGPT 6.2 Astra constructed the exact witness. Claude 5.5 Opus
+independently verified the full certificate. It recomputed all \(127\)
+witness minimum cuts with two algorithms, recounted the explicit cut
+capacities, and obtained \(Q\cdot s_{G_*}=0\) and
+\(W\cdot s_{G_*}=2{,}808{,}750{,}051{,}872\).
+It obtained augmented rank \(126\) modulo each of
+\(1{,}000{,}000{,}007\), \(998{,}244{,}353\), and
+\(2{,}305{,}843{,}009{,}213{,}693{,}951\), and checked contraction on every
+unordered distinct pair of the
+\(10{,}032\) domain words. A separate Codex replay contracted the
+terminals and computed all \(127\) witness minimum cuts in exact
+big-integer arithmetic, checking each flow value against its residual
+cut capacity. The result is computer-assisted. Expert peer review
+and proof-assistant verification remain pending.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
