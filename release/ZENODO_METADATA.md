@@ -1,4 +1,4 @@
-# Draft archive metadata
+# Archive metadata
 
 **Title** · A seven-party holographic entropy facet
 
@@ -6,11 +6,11 @@
 
 **Citation creator** · DannyExperiments (organization)
 
-**Archive version** · 1.0.0 draft
+**Archive version** · 1.0.0
 
-**Reserved version DOI** · `10.5281/zenodo.24765863`
+**Version DOI** · `10.5281/zenodo.24765863`
 
-**Release license** · Pending approval
+**Release license** · CC BY 4.0 for the original work. The reference files retain their upstream MIT license.
 
 ## Description
 

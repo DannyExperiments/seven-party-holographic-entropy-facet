@@ -1,5 +1,5 @@
-# Publication status
+# Version archive
 
-Zenodo reserved version DOI `10.5281/zenodo.24765863` on 3 December 2026. The draft uses DannyExperiments as its organizational citation identity and version 1.0.0. The DOI will be registered when the deposit is published. [Unpublished Zenodo draft](https://zenodo.org/uploads/24765863)
+DannyExperiments. *A seven-party holographic entropy facet*. Version 1.0.0 (2026). [Version DOI 10.5281/zenodo.24765863](https://doi.org/10.5281/zenodo.24765863)
 
-The GitHub repository is private. Public release, selection of the release license, and publication of the Zenodo draft await approval.
+The archive contains the PDF, TeX, bibliography, citation metadata, SHA-256 ledger and complete research bundle. [Release notes](RELEASE_NOTES.md) · [Citation metadata](../CITATION.cff) · [License](../LICENSE_STATUS.md)

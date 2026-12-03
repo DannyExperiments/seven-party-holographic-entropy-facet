@@ -26,4 +26,4 @@ Lean 4.30.0 checks both exact dot products on the frozen witness and proves the 
 
 The public prior-art search through 3 December 2026 found no earlier facet proof for \(V_7'\). The checks include the final coefficients from 17 scored OpenPhysics-Bench runs. The benchmark’s gated reference catalogue of 85,005 classes remains unchecked, so historical priority remains qualified. [Comparison and search scope](audits/LITERATURE_PRIORITY_AUDIT.md)
 
-ChatGPT 6.2 Astra, via Codex, developed the exact witness and produced the reproducible certificate. Claude 5.5 Opus independently checked the contraction, published tight vectors, witness, and rank. DannyExperiments directed the work. [AI disclosure](AI_DISCLOSURE.md) · [Draft citation metadata](CITATION.cff) · [Version DOI status](release/DOI_DEPOSIT.md)
+ChatGPT 6.2 Astra, via Codex, developed the exact witness and produced the reproducible certificate. Claude 5.5 Opus independently checked the contraction, published tight vectors, witness, and rank. DannyExperiments directed the work. [AI disclosure](AI_DISCLOSURE.md) · [Citation metadata](CITATION.cff) · [Version 1.0.0](release/RELEASE_NOTES.md)
