@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "Private verification draft. This metadata identifies the project."
+message: "Private verification draft. The version DOI is reserved pending publication."
 title: "A seven-party holographic entropy facet"
 type: software
-version: "0.1.0-draft"
+version: "1.0.0"
+doi: "10.5281/zenodo.24765863"
 authors:
   - name: "DannyExperiments"
 keywords:

@@ -226,8 +226,16 @@ unordered distinct pair of the
 \(10{,}032\) domain words. A separate Codex replay contracted the
 terminals and computed all \(127\) witness minimum cuts in exact
 big-integer arithmetic, checking each flow value against its residual
-cut capacity. The result is computer-assisted. Expert peer review
-and proof-assistant verification remain pending.
+cut capacity. The result is computer-assisted.
+
+Lean 4.30.0 checks the integer evaluations of \(Q\) and \(W\) on the
+supplied witness vector, constructing \(W\) by the terminal relabeling
+and subtraction. It also checks the general integer-span separation
+lemma underlying the witness argument. This partial formalization takes
+the entropy coordinates as integer input. The separate replay checks
+the graph minimum cuts, contraction validity, and modular ranks.
+The written cone argument establishes the facet conclusion.
+Expert peer review remains pending.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

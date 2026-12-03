@@ -1,0 +1,4 @@
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+'V7Prime.witness_tight' does not depend on any axioms
+'V7Prime.witness_separator' depends on axioms: [propext]
+'V7Prime.not_in_scaled_integer_span' depends on axioms: [propext, Quot.sound]
